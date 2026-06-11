@@ -1,0 +1,75 @@
+                            <!-- Step 1: Field Selection -->
+                            <div id="setup-step-1" class="step-panel active">
+                                <div class="panel-header mb-8">
+                                    <h2 class="text-2xl font-bold mb-2">현장 선택</h2>
+                                    <p class="text-gray">작업을 수행할 대상 현장을 리스트에서 선택해 주세요.</p>
+                                </div>
+                                <div class="field-grid" id="setup-field-list" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px;">
+                                    <!-- Fields via app.js -->
+                                </div>
+                            </div>
+
+                            <!-- Step 2: Integrated Device & Config Matrix -->
+                            <div id="setup-step-2" class="step-panel" style="display: none;">
+                                <div class="panel-header mb-6">
+                                    <h2 class="text-2xl font-bold mb-2">기기별 운영 설정 매트릭스</h2>
+                                    <p class="text-gray">각 기기별로 점 데이터 취득 및 트래킹 정책을 독립적으로 설정하세요.</p>
+                                </div>
+
+                                <!-- Bulk Action Bar -->
+                                <div class="bulk-action-bar mb-6 p-5 bg-gray-50 rounded-xl border border-dashed border-gray-300 flex-between">
+                                    <div class="flex-align-center gap-8">
+                                        <!-- Point Group -->
+                                        <div class="flex-align-center gap-3 pr-8 border-r">
+                                            <span class="text-xxs font-bold text-gray uppercase tracking-tighter">Point Data 일괄:</span>
+                                            <select class="form-control form-control-sm" id="bulk-quality" style="width: 85px;">
+                                                <option value="FIX">FIX Only</option>
+                                                <option value="FLOAT">FLOAT</option>
+                                            </select>
+                                            <input type="number" class="form-control form-control-sm" id="bulk-epoch" value="5" title="에포크" style="width: 50px;">
+                                        </div>
+                                        <!-- Tracking Group -->
+                                        <div class="flex-align-center gap-3">
+                                            <span class="text-xxs font-bold text-gray uppercase tracking-tighter">Tracking 일괄:</span>
+                                            <input type="number" class="form-control form-control-sm" id="bulk-interval" value="1" title="간격" style="width: 50px;">
+                                            <input type="number" step="0.1" class="form-control form-control-sm" id="bulk-pdop" value="4.0" title="PDOP" style="width: 55px;">
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-sm btn-outline-primary" onclick="app.applyBulkSettings()">
+                                        <i data-feather="copy" class="mr-1" style="width:12px;"></i> 선택 기기 일괄 설정
+                                    </button>
+                                </div>
+                                
+                                <div class="excel-matrix-container overflow-x-auto border rounded-xl shadow-sm bg-white">
+                                    <table class="excel-table" style="min-width: 1100px; width: 100%;">
+                                        <thead>
+                                            <!-- Category Headers -->
+                                            <tr class="category-header">
+                                                <th rowspan="2" style="width: 40px; text-align:center;"><input type="checkbox" id="check-all-devices" onclick="app.toggleAllDevices(this)"></th>
+                                                <th colspan="2" class="bg-gray-50 border-b">기본 정보 (Basic)</th>
+                                                <th colspan="3" class="bg-blue-50 border-b" style="color: var(--primary);">점 데이터 설정 (Point Data)</th>
+                                                <th colspan="2" class="bg-indigo-50 border-b" style="color: var(--indigo);">트래킹 설정 (Tracking)</th>
+                                                <th rowspan="2">장비 상태</th>
+                                            </tr>
+                                            <!-- Field Headers -->
+                                            <tr>
+                                                <th style="width: 140px;">장비 ID (S/N)</th>
+                                                <th style="width: 120px;">작업자</th>
+                                                <th style="width: 100px;">수신 품질</th>
+                                                <th style="width: 80px;">에포크</th>
+                                                <th style="width: 80px;">정밀도(m)</th>
+                                                <th style="width: 80px;">간격(s)</th>
+                                                <th style="width: 80px;">PDOP</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="setup-matrix-tbody">
+                                            <!-- Dynamic rows via app.js -->
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <div class="flex-between mt-12 pt-8 border-t">
+                                    <button class="btn btn-outline" id="btn-step-2-back">이전 단계 (현장 변경)</button>
+                                    <button class="btn btn-primary" id="btn-setup-finish" style="padding: 12px 40px;">설정 완료 및 기기별 Push 전송</button>
+                                </div>
+                            </div>
